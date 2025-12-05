@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Tarot Tafel Projectie</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(#2b2b2b, #0f0f0f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ===== TAFEL ===== */
+.table-bg-wrapper {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px;
+    z-index: 0;
+}
+
+.table-bg {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    transform: rotateX(45deg) scale(1.15);
+}
+
+/* ===== KAARTEN ===== */
+.table {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px;
+    z-index: 2;
+}
+
+.container {
+    display: flex;
+    gap: 0px;
+    transform: rotateX(45deg);
+}
+
+.frame {
+    width: 417px;
+    height: 800px;
+    position: relative;
+    overflow: hidden;
+    transform: rotateZ(0deg) scale(0.7);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+}
+
+.frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.6s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TAFEL -->
+<div class="table-bg-wrapper">
+    <img class="table-bg" src="kaarten/tafel.jpeg">
+</div>
+
+<!-- KAARTEN -->
+<div class="table">
+  <div class="container">
+
+    <div class="frame" onclick="flip(this)">
+      <img id="card1" src="kaarten/dos.jpg" data-flipped="false">
+    </div>
+
+    <div class="frame" onclick="flip(this)">
+      <img id="card2" src="kaarten/dos.jpg" data-flipped="false">
+    </div>
+
+    <div class="frame" onclick="flip(this)">
+      <img id="card3" src="kaarten/dos.jpg" data-flipped="false">
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ===== KAART ALIASSEN ===== */
+const cards = {
+  1: ["1","i","bateleur","magician","magiër"],
+  2: ["2","ii","papesse","high priestess","hogepriesteres"],
+  3: ["3","iii","imperatrice","empress","keizerin"],
+  4: ["4","iv","empereur","emperor","keizer"],
+  5: ["5","v","pape","hierophant","paus"],
+  6: ["6","vi","amoureux","lovers","geliefden"],
+  7: ["7","vii","chariot","zegewagen"],
+  8: ["8","viii","justice","gerechtigheid"],
+  9: ["9","ix","ermite","hermit","kluizenaar"],
+  10: ["10","x","roue","wheel","rad"],
+  11: ["11","xi","force","kracht"],
+  12: ["12","xii","pendu","hanged man","gehangen man"],
+  13: ["13","xiii","mort","death","dood"],
+  14: ["14","xiv","temperance","gematigdheid"],
+  15: ["15","xv","diable","devil","duivel"],
+  16: ["16","xvi","maison dieu","tower","toren"],
+  17: ["17","xvii","etoile","star","ster"],
+  18: ["18","xviii","lune","moon","maan"],
+  19: ["19","xix","soleil","sun","zon"],
+  20: ["20","xx","jugement","judgement","oordeel"],
+  21: ["21","xxi","monde","world","wereld"],
+  22: ["22","0","xxii","mat","fool","dwaas"]
+};
+
+const files = {
+  1: "01_le_bateleur.jpg",
+  2: "02_la_papesse.jpg",
+  3: "03_limperatrise.jpg",
+  4: "04_lempereur.jpg",
+  5: "05_le_pape.jpg",
+  6: "06_lamoureux.jpg",
+  7: "07_le_charior.jpg",
+  8: "08_justice.jpg",
+  9: "09_lermite.jpg",
+  10:"10_la_roue_de_fortune.jpg",
+  11:"11_la_force.jpg",
+  12:"12_le_pendu.jpg",
+  13:"13.jpg",
+  14:"14_tenperance.jpg",
+  15:"15_le_diable.jpg",
+  16:"16_la_maison_dieu.jpg",
+  17:"17_lestoille.jpg",
+  18:"18_la_lune.jpg",
+  19:"19_le_soleil.jpg",
+  20:"20_le_jugement.jpg",
+  21:"21_le_monde.jpg",
+  22:"22_le_mat.jpg"
+};
+
+/* ===== URL LEZEN ===== */
+const params = new URLSearchParams(window.location.search);
+const input = params.get("cards");
+
+if (input) {
+  const values = input.split(",").map(v => v.trim().toLowerCase());
+  const resolved = [];
+
+  for (let v of values) {
+    for (let key in cards) {
+      if (cards[key].includes(v)) {
+        resolved.push(files[key]);
+        break;
+      }
+    }
+  }
+
+  if (resolved.length === 3) {
+    document.getElementById("card1").dataset.front = "kaarten/" + resolved[0];
+    document.getElementById("card2").dataset.front = "kaarten/" + resolved[1];
+    document.getElementById("card3").dataset.front = "kaarten/" + resolved[2];
+  }
+}
+
+/* ===== FLIP ===== */
+function flip(frame) {
+  const img = frame.querySelector("img");
+
+  if (img.dataset.flipped === "false") {
+    img.src = img.dataset.front;
+    img.dataset.flipped = "true";
+    img.style.transform = "scale(1.0)";
+  }
+}
+</script>
+
+</body>
+</html>
